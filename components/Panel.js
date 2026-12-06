@@ -45,7 +45,7 @@ export default function Panel({ title, subtitle, action, className = "", childre
         <div
           className={`glass sheen absolute inset-0 overflow-hidden rounded-3xl transition-shadow duration-300 ${
             t.on
-              ? "border-wa-green/35 shadow-[0_0_0_1px_rgba(37,211,102,0.18),0_30px_70px_-30px_rgba(37,211,102,0.4)]"
+              ? "border-wa-green/35 shadow-[0_0_0_1px_rgb(var(--wa-green)/0.18),0_30px_70px_-30px_rgb(var(--wa-green)/0.4)]"
               : ""
           }`}
         >
@@ -53,7 +53,7 @@ export default function Panel({ title, subtitle, action, className = "", childre
             className="pointer-events-none absolute inset-0 transition-opacity duration-300"
             style={{
               opacity: t.on ? 0.7 : 0,
-              background: `radial-gradient(360px circle at ${t.gx}% ${t.gy}%, rgba(37,211,102,0.12), transparent 60%)`,
+              background: `radial-gradient(360px circle at ${t.gx}% ${t.gy}%, rgb(var(--wa-green) / 0.12), transparent 60%)`,
             }}
           />
         </div>

@@ -7,6 +7,26 @@ turned into targeted campaigns.
 
 > All data in `lib/data.js` is **illustrative mock data**. Swap it for a real API later.
 
+## Demo it live (what to click)
+
+This is a **clickable sales demo** — drive it in front of a prospect:
+
+1. **White-label it first.** Click the **palette icon** (top-right) → type the
+   prospect's restaurant name, pick their currency and accent colour → **Apply
+   branding**. The whole dashboard re-skins instantly and remembers the choice
+   (saved in the browser), so you can personalise the demo per prospect in
+   seconds. The avatar/agency chip opens the same panel.
+2. **Run a campaign (the money shot).** Hit **New campaign** (Overview or
+   Campaigns), or click any **segment row** / **Send** button on Segments.
+   Choose an audience → edit the WhatsApp message (with a live **phone
+   preview**) → **Send**. Watch the animated delivery, then read / redeemed /
+   revenue count up. The new campaign lands at the top of the Campaigns table.
+3. **Explore the data.** Search & filter the Customers database, send a
+   **Win-back** from Customer Insights, and browse Trends, Orders, AI Ads and
+   Reports.
+
+Nothing leaves the browser — no real messages are sent.
+
 ## Pages
 
 | Route | What it shows |

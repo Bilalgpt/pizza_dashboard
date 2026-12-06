@@ -5,6 +5,14 @@
 :root {
   --font-ui: system-ui, -apple-system, "Segoe UI", sans-serif;
 
+  /* Accent palette as space-separated RGB channels so Tailwind's
+     `rgb(var(--x) / <alpha>)` opacity utilities work AND the whole
+     dashboard can be re-branded instantly at runtime (see BrandProvider). */
+  --wa-green: 37 211 102;
+  --wa-mint: 74 222 128;
+  --wa-teal: 18 140 126;
+  --wa-deep: 7 94 84;
+
   /* chart ink / chrome (validated dark-mode tokens) */
   --surface-1: #0f1613;
   --text-primary: #ffffff;
@@ -56,10 +64,10 @@ body {
 }
 
 .glass-hover:hover {
-  border-color: rgba(37, 211, 102, 0.35);
+  border-color: rgb(var(--wa-green) / 0.35);
   box-shadow:
-    0 0 0 1px rgba(37, 211, 102, 0.18),
-    0 30px 70px -30px rgba(37, 211, 102, 0.4),
+    0 0 0 1px rgb(var(--wa-green) / 0.18),
+    0 30px 70px -30px rgb(var(--wa-green) / 0.4),
     inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
@@ -75,7 +83,7 @@ body {
 
 /* neon ring text */
 .brand-gradient {
-  background: linear-gradient(135deg, #25d366 0%, #4ade80 45%, #128c7e 100%);
+  background: linear-gradient(135deg, rgb(var(--wa-green)) 0%, rgb(var(--wa-mint)) 45%, rgb(var(--wa-teal)) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -96,7 +104,7 @@ body {
   background-clip: content-box;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(37, 211, 102, 0.3);
+  background: rgb(var(--wa-green) / 0.3);
   background-clip: content-box;
 }
 
@@ -116,8 +124,8 @@ body {
 /* animated grid floor backdrop */
 .grid-floor {
   background-image:
-    linear-gradient(rgba(37, 211, 102, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(37, 211, 102, 0.06) 1px, transparent 1px);
+    linear-gradient(rgb(var(--wa-green) / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--wa-green) / 0.06) 1px, transparent 1px);
   background-size: 44px 44px;
   mask-image: radial-gradient(70% 60% at 50% 0%, #000 20%, transparent 85%);
 }

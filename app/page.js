@@ -8,10 +8,12 @@ import OrdersArea from "@/components/charts/OrdersArea";
 import ChannelDonut from "@/components/charts/ChannelDonut";
 import DataFlow from "@/components/DataFlow";
 import { kpis, segments, branches, formatNum } from "@/lib/data";
+import { useCampaigns } from "@/components/providers/CampaignProvider";
 
 const KPI_ICONS = { customers: Users, revenue: Wallet, orders: ShoppingBag, codes: Ticket };
 
 export default function Overview() {
+  const { openComposer } = useCampaigns();
   return (
     <>
       <PageHeader
@@ -19,7 +21,10 @@ export default function Overview() {
         title="Growth Overview"
         desc="Every order — branch, online, WhatsApp or phone — captured into one private customer list and turned into targeted campaigns."
       >
-        <button className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-wa-green to-wa-teal px-4 py-2.5 text-sm font-semibold text-black shadow-glow transition hover:brightness-110">
+        <button
+          onClick={() => openComposer()}
+          className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-wa-green to-wa-teal px-4 py-2.5 text-sm font-semibold text-black shadow-glow transition hover:brightness-110"
+        >
           New campaign <ArrowUpRight className="h-4 w-4" />
         </button>
       </PageHeader>
@@ -68,9 +73,14 @@ export default function Overview() {
             {segments.map((s) => {
               const max = Math.max(...segments.map((x) => x.count));
               return (
-                <div key={s.key} className="group flex items-center gap-4">
+                <button
+                  key={s.key}
+                  onClick={() => openComposer(s.key)}
+                  title={`Send a campaign to ${s.label}`}
+                  className="group flex w-full items-center gap-4 rounded-lg px-1 py-1 text-left transition hover:bg-white/5"
+                >
                   <div className="w-40 shrink-0">
-                    <div className="text-sm font-medium text-white">{s.label}</div>
+                    <div className="text-sm font-medium text-white group-hover:text-wa-mint">{s.label}</div>
                     <div className="text-[11px] text-ink-muted">{s.who}</div>
                   </div>
                   <div className="h-7 flex-1 overflow-hidden rounded-lg bg-white/5">
@@ -81,7 +91,7 @@ export default function Overview() {
                       <span className="text-xs font-semibold tabular-nums text-white">{formatNum(s.count)}</span>
                     </div>
                   </div>
-                </div>
+                </button>
               );
             })}
           </div>

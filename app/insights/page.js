@@ -15,10 +15,12 @@ import Panel from "@/components/Panel";
 import CohortGrid from "@/components/charts/CohortGrid";
 import RfmMatrix from "@/components/charts/RfmMatrix";
 import { insightKpis, rfmTiers, churnRisk, churnSummary, formatMoney, formatNum } from "@/lib/data";
+import { useToast } from "@/components/providers/ToastProvider";
 
 const KPI_ICONS = { repeat: Repeat, retain90: UserCheck, aov: Receipt, atrisk: AlertTriangle };
 
 export default function InsightsPage() {
+  const { toast } = useToast();
   return (
     <>
       <PageHeader
@@ -160,7 +162,15 @@ export default function InsightsPage() {
                       </td>
                       <td className="px-4 py-3.5 text-ink-secondary">{c.offer}</td>
                       <td className="px-6 py-3.5">
-                        <button className="flex items-center gap-1.5 rounded-lg bg-wa-green/15 px-3 py-1.5 text-xs font-semibold text-wa-mint ring-1 ring-wa-green/30 transition hover:bg-wa-green/25">
+                        <button
+                          onClick={() =>
+                            toast({
+                              title: `Win-back sent to ${c.name}`,
+                              body: `Offer: ${c.offer} · delivered on WhatsApp.`,
+                            })
+                          }
+                          className="flex items-center gap-1.5 rounded-lg bg-wa-green/15 px-3 py-1.5 text-xs font-semibold text-wa-mint ring-1 ring-wa-green/30 transition hover:bg-wa-green/25"
+                        >
                           <Send className="h-3.5 w-3.5" /> Win back
                         </button>
                       </td>

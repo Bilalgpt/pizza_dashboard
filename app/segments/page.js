@@ -1,12 +1,15 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { Send } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import Panel from "@/components/Panel";
 import DataFlow from "@/components/DataFlow";
 import { segments, poll, formatNum } from "@/lib/data";
+import { useCampaigns } from "@/components/providers/CampaignProvider";
 
 export default function SegmentsPage() {
+  const { openComposer } = useCampaigns();
   return (
     <>
       <PageHeader
@@ -30,6 +33,7 @@ export default function SegmentsPage() {
                   <th className="px-4 py-3 font-medium">Who</th>
                   <th className="px-4 py-3 text-right font-medium">Customers</th>
                   <th className="px-6 py-3 font-medium">Example message</th>
+                  <th className="px-6 py-3 text-right font-medium">Action</th>
                 </tr>
               </thead>
               <tbody>
@@ -45,6 +49,14 @@ export default function SegmentsPage() {
                     <td className="px-4 py-4 text-right font-semibold tabular-nums text-white">{formatNum(s.count)}</td>
                     <td className="px-6 py-4">
                       <span className="italic text-ink-secondary">“{s.message}”</span>
+                    </td>
+                    <td className="px-6 py-4 text-right">
+                      <button
+                        onClick={() => openComposer(s.key)}
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-wa-green/12 px-3 py-1.5 text-xs font-semibold text-wa-mint ring-1 ring-wa-green/25 transition hover:bg-wa-green/20"
+                      >
+                        <Send className="h-3.5 w-3.5" /> Send
+                      </button>
                     </td>
                   </tr>
                 ))}

@@ -14,7 +14,7 @@ import {
   Clapperboard,
   MessageCircle,
 } from "lucide-react";
-import { brand } from "@/lib/data";
+import { useBrand } from "@/components/providers/BrandProvider";
 
 const nav = [
   { href: "/", label: "Overview", icon: LayoutDashboard },
@@ -30,6 +30,7 @@ const nav = [
 
 export default function Sidebar() {
   const pathname = usePathname();
+  const brand = useBrand();
 
   return (
     <aside className="sticky top-0 hidden h-screen w-[248px] shrink-0 flex-col gap-2 border-r border-white/5 px-4 py-6 lg:flex">

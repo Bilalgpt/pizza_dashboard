@@ -7,12 +7,13 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // WhatsApp-inspired brand
+        // Brand accent — driven by CSS vars so the whole dashboard
+        // re-brands instantly at runtime (see components/BrandProvider.js).
         wa: {
-          green: "#25D366",
-          deep: "#075E54",
-          teal: "#128C7E",
-          mint: "#4ADE80",
+          green: "rgb(var(--wa-green) / <alpha-value>)",
+          deep: "rgb(var(--wa-deep) / <alpha-value>)",
+          teal: "rgb(var(--wa-teal) / <alpha-value>)",
+          mint: "rgb(var(--wa-mint) / <alpha-value>)",
         },
         // Validated chart categorical slots (dark-surface steps)
         series: {
@@ -40,11 +41,11 @@ module.exports = {
         sans: ["var(--font-ui)", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
       },
       boxShadow: {
-        glow: "0 0 0 1px rgba(37,211,102,0.18), 0 10px 40px -12px rgba(37,211,102,0.35)",
+        glow: "0 0 0 1px rgb(var(--wa-green) / 0.18), 0 10px 40px -12px rgb(var(--wa-green) / 0.35)",
         card: "0 24px 60px -24px rgba(0,0,0,0.9), inset 0 1px 0 rgba(255,255,255,0.06)",
       },
       backgroundImage: {
-        "mesh": "radial-gradient(60% 70% at 15% 10%, rgba(37,211,102,0.18) 0%, transparent 60%), radial-gradient(50% 60% at 90% 0%, rgba(18,140,126,0.22) 0%, transparent 55%), radial-gradient(60% 80% at 80% 100%, rgba(74,222,128,0.10) 0%, transparent 60%)",
+        "mesh": "radial-gradient(60% 70% at 15% 10%, rgb(var(--wa-green) / 0.18) 0%, transparent 60%), radial-gradient(50% 60% at 90% 0%, rgb(var(--wa-teal) / 0.22) 0%, transparent 55%), radial-gradient(60% 80% at 80% 100%, rgb(var(--wa-mint) / 0.10) 0%, transparent 60%)",
       },
       keyframes: {
         float: {

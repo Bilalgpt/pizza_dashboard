@@ -19,7 +19,7 @@ function Spark({ data, up }) {
   });
   const d = pts.map((p, i) => `${i === 0 ? "M" : "L"}${p[0]},${p[1]}`).join(" ");
   const area = `${d} L${w},${h} L0,${h} Z`;
-  const stroke = up ? "#4ADE80" : "#e66767";
+  const stroke = up ? "rgb(var(--wa-mint))" : "#e66767";
   const id = `sg-${Math.round(data[0])}-${up}`;
   return (
     <svg viewBox={`0 0 ${w} ${h}`} className="h-10 w-28" preserveAspectRatio="none">
@@ -77,7 +77,7 @@ export default function StatCard({ kpi, index = 0, icon: Icon }) {
         <div
           className="pointer-events-none absolute inset-0 opacity-70 transition-opacity"
           style={{
-            background: `radial-gradient(240px circle at ${t.gx}% ${t.gy}%, rgba(37,211,102,0.16), transparent 60%)`,
+            background: `radial-gradient(240px circle at ${t.gx}% ${t.gy}%, rgb(var(--wa-green) / 0.16), transparent 60%)`,
           }}
         />
 

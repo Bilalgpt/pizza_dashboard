@@ -1,9 +1,10 @@
 "use client";
 
-import { Film, Ticket, Clock, HeartHandshake, Cake, Trophy } from "lucide-react";
+import { Film, Ticket, Clock, HeartHandshake, Cake, Trophy, Plus, Sparkles } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import Panel from "@/components/Panel";
-import { campaigns, formatMoney, formatNum } from "@/lib/data";
+import { formatMoney, formatNum } from "@/lib/data";
+import { useCampaigns } from "@/components/providers/CampaignProvider";
 
 const types = [
   { icon: Film, name: "Launch videos", text: "15–20s reels of new items, sent on launch day." },
@@ -21,6 +22,7 @@ const statusStyle = {
 };
 
 export default function CampaignsPage() {
+  const { list: campaigns, openComposer } = useCampaigns();
   const totalRev = campaigns.reduce((s, c) => s + c.revenue, 0);
   const totalRedeemed = campaigns.reduce((s, c) => s + c.redeemed, 0);
 
@@ -30,7 +32,14 @@ export default function CampaignsPage() {
         eyebrow="Engage · campaigns that bring orders"
         title="WhatsApp Campaigns"
         desc="Every campaign carries a unique promo code, so each order traces back to the message that drove it."
-      />
+      >
+        <button
+          onClick={() => openComposer()}
+          className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-wa-green to-wa-teal px-4 py-2.5 text-sm font-semibold text-black shadow-glow transition hover:brightness-110"
+        >
+          <Plus className="h-4 w-4" /> New campaign
+        </button>
+      </PageHeader>
 
       {/* summary row */}
       <div className="mb-5 grid grid-cols-2 gap-4 lg:grid-cols-4">
@@ -65,9 +74,16 @@ export default function CampaignsPage() {
               {campaigns.map((c) => {
                 const readPct = Math.round((c.read / c.sent) * 100);
                 return (
-                  <tr key={c.code} className="border-b border-white/5 transition hover:bg-white/[0.03]">
+                  <tr key={c.code} className={`border-b border-white/5 transition hover:bg-white/[0.03] ${c.isNew ? "bg-wa-green/[0.06]" : ""}`}>
                     <td className="px-6 py-4">
-                      <div className="font-medium text-white">{c.name}</div>
+                      <div className="flex items-center gap-2 font-medium text-white">
+                        {c.name}
+                        {c.isNew && (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-wa-green/20 px-2 py-0.5 text-[10px] font-semibold text-wa-mint ring-1 ring-wa-green/30">
+                            <Sparkles className="h-3 w-3" /> just sent
+                          </span>
+                        )}
+                      </div>
                       <div className="text-[11px] text-ink-muted">{c.type} · {formatNum(c.sent)} sent</div>
                     </td>
                     <td className="px-4 py-4">
@@ -103,13 +119,20 @@ export default function CampaignsPage() {
         {types.map((t) => {
           const Icon = t.icon;
           return (
-            <div key={t.name} className="glass glass-hover sheen relative overflow-hidden rounded-2xl p-5 transition">
+            <button
+              key={t.name}
+              onClick={() => openComposer()}
+              className="glass glass-hover sheen group relative overflow-hidden rounded-2xl p-5 text-left transition"
+            >
               <div className="grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-wa-green/10">
                 <Icon className="h-5 w-5 text-wa-mint" strokeWidth={2} />
               </div>
               <div className="mt-4 text-[15px] font-semibold text-white">{t.name}</div>
               <p className="mt-1 text-sm leading-relaxed text-ink-muted">{t.text}</p>
-            </div>
+              <span className="mt-3 inline-flex items-center gap-1 text-[11px] font-medium text-wa-mint opacity-0 transition group-hover:opacity-100">
+                <Plus className="h-3 w-3" /> Launch this
+              </span>
+            </button>
           );
         })}
       </div>
